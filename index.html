@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nicolás Coluccio — Backend Developer .NET</title>
+<meta name="description" content="Portfolio de Nicolás Coluccio, Backend Developer especializado en C# y .NET." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra de XP: se llena a medida que scrolleás -->
+  <div class="xpbar" aria-hidden="true"><div class="xpbar__fill" id="xpFill"></div><span class="xpbar__label" id="xpLabel">XP 0 / 1000</span></div>
+
+  <header class="nav">
+    <a href="#top" class="nav__logo" id="logo">NC<span class="blink">_</span></a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#stats">Stats</a>
+      <a href="#misiones">Misiones</a>
+      <a href="#niveles">Niveles</a>
+      <a href="#logros">Logros</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <button class="nav__toggle" id="navToggle" aria-label="Abrir menú">☰</button>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__text">
+        <p class="pixel tag">▶ PLAYER 1 READY</p>
+        <h1 class="hero__name" id="heroName"></h1>
+        <p class="hero__role" id="heroRole"></p>
+        <p class="hero__rotate">&gt; <span id="rotating"></span><span class="blink">▌</span></p>
+        <p class="hero__bio" id="heroBio"></p>
+        <div class="hero__cta">
+          <a href="#stats" class="btn btn--primary pixel">PRESS START</a>
+          <a href="#" class="btn btn--ghost pixel" id="cvLink" download>CV ↓</a>
+        </div>
+      </div>
+
+      <aside class="card sheet">
+        <div class="sheet__avatar" id="avatar"></div>
+        <dl class="sheet__rows" id="sheetRows"></dl>
+        <div class="meter"><span>HP</span><div class="meter__bar"><i style="--v:100%"></i></div></div>
+        <div class="meter"><span>MP</span><div class="meter__bar meter__bar--mp"><i style="--v:85%"></i></div></div>
+      </aside>
+    </section>
+
+    <!-- STATS -->
+    <section id="stats" class="section">
+      <h2 class="section__title pixel"><span>01</span> Stats</h2>
+      <div class="grid grid--2" id="skills"></div>
+      <h3 class="pixel subhead">Inventario</h3>
+      <div class="inventory" id="inventory"></div>
+    </section>
+
+    <!-- MISIONES / PROYECTOS -->
+    <section id="misiones" class="section">
+      <h2 class="section__title pixel"><span>02</span> Misiones completadas</h2>
+      <div class="filters" id="filters"></div>
+      <div class="grid grid--3" id="projects"></div>
+    </section>
+
+    <!-- NIVELES / EXPERIENCIA -->
+    <section id="niveles" class="section">
+      <h2 class="section__title pixel"><span>03</span> Niveles</h2>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <!-- LOGROS -->
+    <section id="logros" class="section">
+      <h2 class="section__title pixel"><span>04</span> Logros</h2>
+      <p class="muted">Se desbloquean a medida que explorás la página. <span id="achCount"></span></p>
+      <div class="grid grid--4" id="achievements"></div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="section contact">
+      <p class="pixel contact__continue">CONTINUE? <span id="countdown">9</span></p>
+      <h2 class="contact__title">¿Arrancamos una partida juntos?</h2>
+      <p class="muted">Si tenés un proyecto backend, una API que escalar o una idea con IA, hablemos.</p>
+      <div class="contact__links" id="contactLinks"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> <span id="footerName"></span> · Hecho a mano con HTML, CSS y JS.</p>
+    <p class="players pixel" id="players" hidden>👾 <span id="playersCount"></span> jugadores pasaron por acá</p>
+    <p class="muted small">Tip: probá el código Konami ↑↑↓↓←→←→BA</p>
+  </footer>
+
+  <dialog class="modal" id="projModal">
+    <button class="modal__close" id="modalClose" aria-label="Cerrar">✕</button>
+    <div id="modalBody"></div>
+  </dialog>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Visor de capturas">
+    <button class="lb__btn lb__close" id="lbClose" aria-label="Cerrar">✕</button>
+    <button class="lb__btn lb__nav lb__prev" id="lbPrev" aria-label="Anterior">‹</button>
+    <figure class="lb__figure">
+      <img id="lbImg" alt="" />
+      <figcaption><span class="lb__count pixel" id="lbCount"></span><span id="lbCaption"></span></figcaption>
+    </figure>
+    <button class="lb__btn lb__nav lb__next" id="lbNext" aria-label="Siguiente">›</button>
+  </dialog>
+
+  <dialog class="emu" id="emu" aria-label="Demo en vivo">
+    <div class="emu__bar">
+      <span class="pixel emu__title" id="emuTitle">▶ DEMO EN VIVO</span>
+      <span class="pixel emu__time" id="emuTime">2:00</span>
+      <button class="emu__close" id="emuClose" aria-label="Cerrar demo">✕</button>
+    </div>
+    <div class="emu__screen">
+      <iframe id="emuFrame" title="Emulador Android" allow="autoplay; clipboard-write" loading="lazy"></iframe>
+      <div class="emu__over" id="emuOver" hidden>
+        <p class="pixel">TIME UP!</p>
+        <p class="muted">¿Te quedaste con ganas? Escribime y te cuento más.</p>
+      </div>
+    </div>
+    <p class="muted small emu__note">Prueba de <span id="emuMax">2</span> minutos en un emulador Android. Tocá la pantalla para arrancar.</p>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
